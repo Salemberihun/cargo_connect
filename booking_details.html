@@ -1,0 +1,12 @@
+<!-- Sample details.html content -->
+<div class="shipment-specs">
+    <p><strong>Cargo Weight:</strong> {{ booking.cargo_weight }} kg</p>
+    <p><strong>Dimensions:</strong> {{ booking.cargo_dimensions }}</p>
+    <p><strong>Special Instructions:</strong> {{ booking.instructions }}</p>
+</div>
+
+<div class="document-section">
+    <a href="/download/bol/{{ booking.id }}" class="doc-link">
+        📑 Download Bill of Lading
+    </a>
+</div>

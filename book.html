@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="booking-container">
+    <h2 class="booking-title">Book Your Freight Shipment</h2>
+    
+    <div class="booking-intro">
+        <p>Get an instant quote and schedule your shipment with our 
+            reliable freight services. Fill in the details below and our 
+            system will calculate the best rates for your needs.</p>
+    </div>
+
+    <form action="/book" method="POST" class="booking-form">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="pickup">Pickup Location</label>
+                <input type="text" id="pickup" name="pickup" placeholder="Enter full address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="destination">Destination</label>
+                <input type="text" id="destination" name="destination" placeholder="Enter full address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="weight">Total Weight</label>
+                <input type="text" id="weight" name="weight" placeholder="In kilograms (kg)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dimensions">Dimensions</label>
+                <input type="text" id="dimensions" name="dimensions" placeholder="Length × Width × Height (cm)" required>
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="special_instructions">Special Instructions</label>
+            <textarea id="special_instructions" name="cargo_details" 
+                      placeholder="Fragile items, temperature requirements, special handling..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">Get Instant Quote</button>
+        </div>
+    </form>
+
+    <div class="quote-info">
+        <p>Need help? Call our support team at <strong>1-800-FREIGHT</strong> or email <strong>support@freightpro.com</strong></p>
+    </div>
+</div>
+
+<style>
+    .booking-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    }
+
+    .booking-title {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 1.5rem;
+    }
+
+    .booking-intro {
+        text-align: center;
+        margin-bottom: 2rem;
+        color: #666;
+    }
+
+    .booking-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #34495e;
+    }
+
+    input, textarea {
+        padding: 0.8rem;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #3498db;
+        outline: none;
+    }
+
+    .full-width {
+        grid-column: span 2;
+    }
+
+    .submit-btn {
+        background: #3498db;
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        width: 100%;
+    }
+
+    .submit-btn:hover {
+        background: #2980b9;
+    }
+
+    .quote-info {
+        margin-top: 2rem;
+        text-align: center;
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .full-width {
+            grid-column: span 1;
+        }
+    }
+</style>
+{% endblock %}

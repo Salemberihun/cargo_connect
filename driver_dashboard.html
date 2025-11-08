@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="driver-dashboard">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+    <h2 class="dashboard-title">Driver Dashboard</h2>
+
+    <!-- Available Shipments Section -->
+    <div class="dashboard-section">
+        <h3 class="section-header">📦 Available Shipments</h3>
+        <div class="bookings-grid">
+            {% for booking in available_bookings %}
+            <div class="booking-card">
+                <div class="card-header">
+                    <span class="shipment-id">#{{ booking[0] }}</span>
+                    <span class="status-badge available">🚚 Available</span>
+                </div>
+                <div class="card-content">
+                    <div class="detail-item">
+                        <span class="detail-label">📍 Pickup:</span>
+                        <span class="detail-value">{{ booking[1] }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">🎯 Destination:</span>
+                        <span class="detail-value">{{ booking[2] }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">📦 Cargo:</span>
+                        <span class="detail-value">{{ booking[3] }}</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="/accept_booking/{{ booking[0] }}" class="accept-btn">
+                        ✅ Accept Shipment
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <img src="https://cdn-icons-png.flaticon.com/512/907/907717.png" alt="No shipments" class="empty-icon">
+                <p>No available shipments at the moment</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Active Shipments Section -->
+    <div class="dashboard-section">
+        <h3 class="section-header">🚛 Active Shipments</h3>
+        <div class="bookings-grid">
+            {% for booking in assigned_bookings %}
+            <div class="booking-card">
+                <div class="card-header">
+                    <span class="shipment-id">#{{ booking[0] }}</span>
+                    <span class="status-badge {{ booking[4]|lower|replace(' ', '-') }}">
+                        {% if booking[4] == 'Pending' %}⏳{% elif booking[4] == 'In Progress' %}🚚{% else %}✅{% endif %}
+                        {{ booking[4] }}
+                    </span>
+                </div>
+                <div class="card-content">
+                    <div class="detail-item">
+                        <span class="detail-label">📍 Pickup:</span>
+                        <span class="detail-value">{{ booking[1] }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">🎯 Destination:</span>
+                        <span class="detail-value">{{ booking[2] }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">📦 Cargo:</span>
+                        <span class="detail-value">{{ booking[3] }}</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="/update_booking_status/{{ booking[0] }}/In%20Progress" 
+                       class="action-btn start-btn {% if booking[4] != 'Pending' %}disabled{% endif %}"
+                       data-tooltip="Mark shipment as in transit">
+                        🚦 Start Trip
+                    </a>
+                    <a href="/update_booking_status/{{ booking[0] }}/Completed" 
+                       class="action-btn complete-btn {% if booking[4] != 'In Progress' %}disabled{% endif %}"
+                       data-tooltip="Confirm delivery completion">
+                        ✅ Complete Trip
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <img src="https://cdn-icons-png.flaticon.com/512/3404/3404134.png" alt="No shipments" class="empty-icon">
+                <p>No assigned shipments currently</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <!-- For admin/driver views -->
+
+    </div>
+
+<style>
+        /* Flash Messages Styling */
+        .flash-messages {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        max-width: 400px;
+    }
+
+    .flash {
+        padding: 15px 25px;
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        animation: slideIn 0.3s ease-out;
+    }
+
+    .flash.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .flash.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    @keyframes slideIn {
+        from { transform: translateX(100%); }
+        to { transform: translateX(0); }
+    }
+
+    /* Form Button Styling */
+    form {
+        flex: 1;
+    }
+    .driver-dashboard {
+        max-width: 900px;
+        width: 100%;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+    }
+
+    .dashboard-title {
+        color: #1e3c72;
+        text-align: center;
+        margin-bottom: 2.5rem;
+        font-size: 2.2em;
+    }
+
+    .dashboard-section {
+        margin-bottom: 3rem;
+    }
+
+    .section-header {
+        color: #2a5298;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #eee;
+    }
+
+    .bookings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .booking-card {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        transition: transform 0.2s ease;
+    }
+
+    .booking-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .shipment-id {
+        color: #666;
+        font-weight: 500;
+    }
+
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85em;
+        text-transform: uppercase;
+    }
+
+    .status-badge.available {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status-badge.pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-badge.in-progress {
+        background: #cce5ff;
+        color: #004085;
+    }
+
+    .status-badge.completed {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .detail-item {
+        margin: 0.8rem 0;
+    }
+
+    .detail-label {
+        color: #666;
+        font-weight: 500;
+        display: block;
+    }
+
+    .detail-value {
+        color: #333;
+        font-weight: 600;
+        display: block;
+    }
+
+    .card-actions {
+        margin-top: 1.5rem;
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+    }
+
+    .accept-btn, .action-btn {
+        padding: 0.8rem 1.2rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        text-align: center;
+        flex: 1;
+    }
+
+    .accept-btn {
+        background: #27ae60;
+        color: white;
+    }
+
+    .accept-btn:hover {
+        background: #219a52;
+    }
+
+    .start-btn {
+        background: #1e3c72;
+        color: white;
+    }
+
+    .start-btn:hover {
+        background: #2a5298;
+    }
+
+    .complete-btn {
+        background: #27ae60;
+        color: white;
+    }
+
+    .complete-btn:hover {
+        background: #219a52;
+    }
+
+    .disabled {
+        background: #e9ecef !important;
+        color: #666 !important;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 2rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+        grid-column: 1 / -1;
+    }
+
+    .empty-icon {
+        width: 80px;
+        opacity: 0.7;
+        margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .bookings-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .card-actions {
+            flex-direction: column;
+        }
+        
+        .accept-btn, .action-btn {
+            width: 100%;
+        }
+    }
+    button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none !important;
+    }
+
+    button:disabled:hover {
+        box-shadow: none !important;
+    }
+</style>
+{% endblock %}

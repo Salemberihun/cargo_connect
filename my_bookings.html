@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bookings-container">
+    <h2 class="bookings-title">My Shipments</h2>
+    
+    <div class="bookings-list">
+        {% for booking in bookings %}
+        <div class="booking-card">
+            <div class="booking-header">
+                <h3>Shipment #{{ loop.index }}</h3>
+                <span class="status-badge {{ booking[3]|lower }}">{{ booking[3] }}</span>
+            </div>
+            
+            <div class="booking-details">
+                <div class="detail-item">
+                    <label>Pickup Location:</label>
+                    <p>{{ booking[0] }}</p>
+                </div>
+                
+                <div class="detail-item">
+                    <label>Destination:</label>
+                    <p>{{ booking[1] }}</p>
+                </div>
+                
+                <div class="detail-item">
+                    <label>Cargo Details:</label>
+                    <p>{{ booking[2] }}</p>
+                </div>
+            </div>
+            
+            <div class="booking-actions">
+
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <img src="https://cdn-icons-png.flaticon.com/512/4076/4076406.png" alt="No shipments" class="empty-icon">
+            <h3>No Shipments Found</h3>
+            <p>You haven't created any shipments yet. Get started now!</p>
+            <a href="/book" class="cta-btn">Book New Shipment</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .bookings-container {
+        max-width: 900px;
+        width: 100%;
+        margin: 2rem auto;
+        padding: 2rem;
+    }
+
+    .bookings-title {
+        color: #1e3c72;
+        margin-bottom: 2rem;
+        text-align: center;
+        font-size: 2.2em;
+    }
+
+    .bookings-list {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .booking-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        transition: transform 0.2s ease;
+    }
+
+    .booking-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .booking-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9em;
+        text-transform: uppercase;
+    }
+
+    .status-badge.pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-badge.in-transit {
+        background: #cce5ff;
+        color: #004085;
+    }
+
+    .status-badge.delivered {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .booking-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .detail-item label {
+        color: #666;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .detail-item p {
+        color: #333;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .booking-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .track-btn, .details-btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-weight: 600;
+    }
+
+    .track-btn {
+        background: #1e3c72;
+        color: white;
+    }
+
+    .track-btn:hover {
+        background: #2a5298;
+    }
+
+    .details-btn {
+        background: #f8f9fa;
+        color: #333;
+        border: 1px solid #ddd;
+    }
+
+    .details-btn:hover {
+        background: #e9ecef;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: #f8f9fa;
+        border-radius: 12px;
+        margin-top: 2rem;
+    }
+
+    .empty-icon {
+        width: 100px;
+        margin-bottom: 1.5rem;
+        opacity: 0.8;
+    }
+
+    .empty-state h3 {
+        color: #1e3c72;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state p {
+        color: #666;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-btn {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background: #27ae60;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.2s ease;
+    }
+
+    .cta-btn:hover {
+        background: #219a52;
+    }
+
+    @media (max-width: 768px) {
+        .bookings-container {
+            padding: 1rem;
+        }
+        
+        .booking-actions {
+            flex-direction: column;
+        }
+        
+        .track-btn, .details-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}

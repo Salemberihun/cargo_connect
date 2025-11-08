@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CargoConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+</head>
+<body>
+    <header>
+        <h1><a href="/">CargoConnect</a></h1>
+        <nav>
+            
+            <a href="/">Home</a>
+            {% if username %}
+                {% if role == 'customer' %}
+                    <a href="/book">Book a Transport</a>
+                    <a href="/my_bookings">My booking</a>
+                {% elif role == 'driver' %}
+                    <a href="/driver_dashboard">Driver Dashboard</a>
+                {% elif role == 'admin' %}
+                    <a href="/admin_dashboard">Admin Dashboard</a>
+                {% endif %}
+                <a href="/logout">Logout</a>
+                <p class="logedas">Welcome {{ username }} ({{ role }})</p>
+            {% else %}
+                <a href="/register">Register</a>
+                <a href="/login">Login</a>
+            {% endif %}
+        </nav>        
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+        <footer class="footer">
+            <div class="footer-content container">
+                <div class="footer-section">
+                    <h3>CargoConnect</h3>
+                    <p>Your reliable partner in freight logistics and transportation</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/track">Track Shipment</a></li>
+                        <li><a href="/services">Our Services</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li>📞 +251 912 345 678</li>
+                        <li>📧 info@cargoconnect.et</li>
+                        <li>📍 Addis Ababa, Ethiopia</li>
+                    </ul>
+                </div>
+            </div>
+        <p class="copyright">© 2025 CargoConnect. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('form[action*="/update_booking_status"]').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                if (!confirm('Are you sure you want to update this shipment status?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+// Confirm before tracking/viewing sensitive info
+            document.querySelectorAll('.track-btn, .details-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (!confirm('Verify your identity to continue')) {
+                        e.preventDefault()
+                    }
+                })
+            })
+ 
+            // Add URL validation helper
+            document.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if(link.href === "#" || link.href === "") {
+                        e.preventDefault();
+                        alert('This feature is under development');
+                    }
+                });
+            });
+
+        </script>
+</body>
+</html>

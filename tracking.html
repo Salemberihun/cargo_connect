@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- <div class="tracking-container">
+    <h2>Tracking Shipment #{{ booking[0] }}</h2>
+    <div class="tracking-details">
+        <p><strong>Status:</strong> {{ booking[3] }}</p>
+        <p><strong>Current Location:</strong> {{ booking[5] or 'In transit' }}</p>
+        <div id="map-container"></div>
+    </div>
+</div> -->
+<h1>Tracking Shipment</h1>
+<table>
+    <tr>
+        <th>Pickup</th>
+        <td>{{ booking[2] }}</td>  <!-- assuming pickup is at index 2 -->
+    </tr>
+    <tr>
+        <th>Destination</th>
+        <td>{{ booking[3] }}</td>  <!-- assuming destination is at index 3 -->
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>{{ booking[4] }}</td>  <!-- assuming status is at index 4 -->
+    </tr>
+    <!-- Add other booking details as needed -->
+</table>
+
+{% endblock %}
